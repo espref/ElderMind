@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElderMind | Разум Старейшины - Нейро-продавцы</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0a0e17;
+            --secondary-dark: #1a1f2e;
+            --accent-indigo: #2d1b69;
+            --accent-neon: #00d9ff;
+            --accent-purple: #8a2be2;
+            --text-light: #f0f0f0;
+            --text-gray: #b0b0b0;
+            --philosopher-font: 'Philosopher', serif;
+            --raleway-font: 'Raleway', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--raleway-font);
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: var(--philosopher-font);
+            font-weight: 700;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: rgba(10, 14, 23, 0.95);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(45, 27, 105, 0.3);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--accent-neon);
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-family: var(--philosopher-font);
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--accent-neon), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent-neon);
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-neon);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            background: linear-gradient(135deg, rgba(10, 14, 23, 0.9), rgba(26, 31, 46, 0.9)), 
+                        radial-gradient(circle at 20% 50%, rgba(45, 27, 105, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(0, 217, 255, 0.2) 0%, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .hero-text {
+            flex: 1;
+            padding-right: 40px;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            background: linear-gradient(90deg, var(--accent-neon), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        .hero-visual {
+            flex: 1;
+            position: relative;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .philosopher-robot {
+            width: 300px;
+            height: 300px;
+            position: relative;
+        }
+        
+        .robot-body {
+            width: 150px;
+            height: 200px;
+            background: linear-gradient(45deg, var(--secondary-dark), var(--accent-indigo));
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
+        }
+        
+        .robot-head {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, var(--accent-indigo), var(--primary-dark));
+            position: absolute;
+            top: 25%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .robot-face {
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle, var(--accent-neon) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 2s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .philosopher-robe {
+            width: 200px;
+            height: 100px;
+            background: linear-gradient(90deg, transparent, rgba(138, 43, 226, 0.3), transparent);
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50% 50% 0 0;
+        }
+        
+        .neural-network {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        .neural-node {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-neon);
+            border-radius: 50%;
+        }
+        
+        .neural-connection {
+            position: absolute;
+            height: 2px;
+            background-color: rgba(0, 217, 255, 0.5);
+            transform-origin: 0 0;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--accent-indigo), var(--accent-purple));
+            color: var(--text-light);
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 20px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 217, 255, 0.2);
+        }
+        
+        .telegram-contact {
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+        
+        .telegram-icon {
+            font-size: 1.8rem;
+            color: var(--accent-neon);
+            margin-right: 10px;
+        }
+        
+        /* Sections */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--accent-neon), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+        
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .benefit-card {
+            background-color: var(--secondary-dark);
+            border-radius: 15px;
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(45, 27, 105, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 217, 255, 0.1);
+        }
+        
+        .benefit-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-neon), var(--accent-purple));
+        }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: var(--accent-neon);
+            margin-bottom: 20px;
+        }
+        
+        .benefit-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .benefit-desc {
+            color: var(--text-gray);
+        }
+        
+        /* Products Section */
+        .products-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .product-card {
+            width: 250px;
+            background-color: var(--secondary-dark);
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid rgba(45, 27, 105, 0.3);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 217, 255, 0.15);
+        }
+        
+        .product-icon {
+            font-size: 3rem;
+            color: var(--accent-neon);
+            margin-bottom: 20px;
+        }
+        
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Implementation Section - СОВЕРШЕННО НОВЫЙ ДИЗАЙН */
+        .implementation-process {
+            position: relative;
+            padding: 50px 0;
+        }
+        
+        .process-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .process-line {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-neon), var(--accent-purple));
+            z-index: 1;
+        }
+        
+        .process-item {
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            min-height: 180px;
+        }
+        
+        .process-item:nth-child(odd) {
+            flex-direction: row;
+        }
+        
+        .process-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        
+        .process-number {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent-neon), var(--accent-purple));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            border: 5px solid var(--primary-dark);
+            box-shadow: 0 0 0 4px rgba(0, 217, 255, 0.3), 0 10px 20px rgba(0, 217, 255, 0.2);
+            z-index: 3;
+        }
+        
+        .process-content {
+            width: 45%;
+            background: linear-gradient(135deg, var(--secondary-dark), rgba(45, 27, 105, 0.3));
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .process-content:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-neon), var(--accent-purple));
+        }
+        
+        .process-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--accent-neon);
+        }
+        
+        .process-content p {
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+        
+        .process-icon {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 2.5rem;
+            color: rgba(0, 217, 255, 0.2);
+        }
+        
+        /* Industries Section */
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+        
+        .industry-item {
+            background-color: var(--secondary-dark);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(45, 27, 105, 0.2);
+        }
+        
+        .industry-item:hover {
+            background-color: rgba(45, 27, 105, 0.2);
+            border-color: var(--accent-neon);
+        }
+        
+        /* How It Works Section */
+        .how-it-works {
+            background: linear-gradient(135deg, rgba(26, 31, 46, 0.8), rgba(10, 14, 23, 0.9));
+            border-radius: 20px;
+            padding: 50px;
+            margin-top: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .how-it-works:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.05) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        /* Demo Section */
+        .demo-container {
+            background-color: var(--secondary-dark);
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 50px;
+            border: 1px solid rgba(45, 27, 105, 0.3);
+        }
+        
+        .demo-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--accent-neon);
+        }
+        
+        .demo-dialog {
+            background-color: rgba(10, 14, 23, 0.7);
+            border-radius: 10px;
+            padding: 30px;
+            font-family: monospace;
+            line-height: 1.8;
+            border-left: 4px solid var(--accent-neon);
+        }
+        
+        .dialog-line {
+            margin-bottom: 15px;
+        }
+        
+        .dialog-ai {
+            color: var(--accent-neon);
+        }
+        
+        .dialog-human {
+            color: #4CAF50;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(26, 31, 46, 0.9), rgba(10, 14, 23, 0.95));
+            border-radius: 20px;
+            padding: 60px 40px;
+        }
+        
+        .contact-telegram {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(90deg, var(--accent-indigo), var(--accent-purple));
+            padding: 20px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: transform 0.3s;
+        }
+        
+        .contact-telegram:hover {
+            transform: scale(1.05);
+        }
+        
+        .telegram-logo {
+            font-size: 2rem;
+            margin-right: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary-dark);
+            padding: 60px 0 30px;
+            margin-top: 100px;
+            border-top: 1px solid rgba(45, 27, 105, 0.3);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .copyright {
+            color: var(--text-gray);
+            margin-top: 30px;
+            text-align: center;
+            width: 100%;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 60px;
+            }
+            
+            /* Адаптивная версия нового процесса */
+            .process-line {
+                left: 40px;
+            }
+            
+            .process-item {
+                flex-direction: row !important;
+                min-height: 160px;
+            }
+            
+            .process-content {
+                width: calc(100% - 100px);
+                margin-left: 100px;
+            }
+            
+            .process-number {
+                left: 40px;
+                transform: translateX(0);
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .how-it-works {
+                padding: 30px 20px;
+            }
+            
+            /* Адаптация для мобильных */
+            .process-line {
+                left: 30px;
+            }
+            
+            .process-content {
+                width: calc(100% - 80px);
+                margin-left: 80px;
+                padding: 25px;
+            }
+            
+            .process-number {
+                left: 30px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+            
+            .process-icon {
+                font-size: 2rem;
+                top: 20px;
+                right: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                width: 95%;
+                padding: 0 10px;
+            }
+            
+            .hero {
+                padding: 150px 0 60px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Дополнительная адаптация для очень маленьких экранов */
+            .process-line {
+                left: 25px;
+            }
+            
+            .process-content {
+                width: calc(100% - 60px);
+                margin-left: 60px;
+                padding: 20px;
+            }
+            
+            .process-number {
+                left: 25px;
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+                border-width: 3px;
+            }
+            
+            .process-content h3 {
+                font-size: 1.3rem;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-brain-circuit"></i>
+                    </div>
+                    <div class="logo-text">ElderMind</div>
+                </div>
+                
+                <nav class="desktop-nav">
+                    <ul>
+                        <li><a href="#benefits">Преимущества</a></li>
+                        <li><a href="#products">Продукты</a></li>
+                        <li><a href="#implementation">Внедрение</a></li>
+                        <li><a href="#industries">Сферы</a></li>
+                        <li><a href="#demo">Демо</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">ElderMind: Мудрость веков в каждом диалоге</h1>
+                    <p class="hero-subtitle">ИИ-продавцы, сочетающие глубину философского понимания с точностью машинного интеллекта</p>
+                    <a href="#contact" class="cta-button">Заказать нейро-продавца</a>
+                    
+                    <div class="telegram-contact">
+                        <i class="fab fa-telegram telegram-icon"></i>
+                        <div>
+                            <p>Свяжитесь со мной в Telegram:</p>
+                            <p><strong>https://t.me/espref</strong></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="philosopher-robot">
+                        <div class="robot-body"></div>
+                        <div class="robot-head">
+                            <div class="robot-face"></div>
+                        </div>
+                        <div class="philosopher-robe"></div>
+                        <div class="neural-network" id="neuralNetwork"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits">
+        <div class="container">
+            <h2 class="section-title">Преимущества нейро-продавцов</h2>
+            <p class="section-subtitle">Почему ИИ-продавцы от ElderMind превосходят человеческих менеджеров</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="benefit-title">Скорость ответа</h3>
+                    <p class="benefit-desc">ИИ отвечает в течение 20 секунд, что значительно повышает конверсию по сравнению с менеджером, который отвечает от 5 минут до 1 дня и теряет клиента.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="benefit-title">Закрытие диалога</h3>
+                    <p class="benefit-desc">Менеджеры часто являются консультантами, а не продажниками. ИИ ведет диалог и "дожимает" до совершения целевого действия.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="benefit-title">Целевое действие</h3>
+                    <p class="benefit-desc">У ИИ конкретная задача на каждого пользователя. Например, запись на бесплатный осмотр с предложением скидки за быструю запись.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-scroll"></i>
+                    </div>
+                    <h3 class="benefit-title">Работа по скрипту</h3>
+                    <p class="benefit-desc">Менеджер отвечает "по наитию" - это всегда разные результаты. ИИ всегда работает одинаково эффективно по скрипту.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="benefit-title">Отработка возражений</h3>
+                    <p class="benefit-desc">Менеджеры не любят отрабатывать возражения. После первого отказа клиента они принимают отказ. ИИ не боится множества отказов.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="benefit-title">Выяснение потребностей</h3>
+                    <p class="benefit-desc">Профессиональные менеджеры, умеющие выявлять потребности клиентов, стоят дорого. ИИ делает это прекрасно и доступно.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3 class="benefit-title">Экономия на зарплате</h3>
+                    <p class="benefit-desc">За ИИ клиент платит в среднем 10к, а менеджеру - 50-80к. Значительная экономия без потери эффективности.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h3 class="benefit-title">Отсутствие текучки</h3>
+                    <p class="benefit-desc">1 раз настроил и забыл. Новых менеджеров постоянно надо обучать. ИИ работает стабильно и непрерывно.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3 class="benefit-title">Нет человеческого фактора</h3>
+                    <p class="benefit-desc">У человека может быть плохое настроение или негативный опыт общения. ИИ всегда в оптимальном состоянии для продаж.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" style="background-color: rgba(26, 31, 46, 0.5);">
+        <div class="container">
+            <h2 class="section-title">Наши нейро-продавцы</h2>
+            <p class="section-subtitle">Какие задачи может выполнять ИИ в вашем бизнесе</p>
+            
+            <div class="products-container">
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3 class="product-title">ИИ продажник</h3>
+                    <p>Обрабатывает входящие запросы клиентов и ведет к ключевому действию</p>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="product-title">ИИ консультант</h3>
+                    <p>Профессионально консультирует клиентов по продукции или услугам</p>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="product-title">ИИ техподдержка</h3>
+                    <p>Обрабатывает все вопросы клиентов технического характера</p>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="product-title">ИИ отдел рекламаций</h3>
+                    <p>Принимает обратную связь по проблемным заказам и работает с негативом</p>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="product-title">ИИ куратор</h3>
+                    <p>Отвечает на вопросы, связанные с обучением студентов (для онлайн-школ)</p>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="product-title">ИИ HR менеджер</h3>
+                    <p>Проводит первичное собеседование в текстовом виде с соискателями</p>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3 class="product-title">ИИ координатор</h3>
+                    <p>Знает о компании всё и отвечает на все вопросы сотрудников</p>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-pen-fancy"></i>
+                    </div>
+                    <h3 class="product-title">ИИ копирайтер</h3>
+                    <p>Пишет тексты для соцсетей, письма, статьи, регламенты, коммерческие предложения</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Implementation Section - НОВЫЙ КРАСИВЫЙ ДИЗАЙН -->
+    <section id="implementation">
+        <div class="container">
+            <h2 class="section-title">Как происходит внедрение ИИ</h2>
+            <p class="section-subtitle">8 этапов от заявки до работающего нейро-продавца в вашем бизнесе</p>
+            
+            <div class="implementation-process">
+                <div class="process-line"></div>
+                
+                <div class="process-container">
+                    <!-- Этап 1 -->
+                    <div class="process-item">
+                        <div class="process-number">1</div>
+                        <div class="process-content">
+                            <i class="fas fa-file-contract process-icon"></i>
+                            <h3>Оплата счета и подписание договора</h3>
+                            <p>Формальное начало сотрудничества с заключением всех необходимых соглашений. Обеспечиваем полную юридическую защиту.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Этап 2 -->
+                    <div class="process-item">
+                        <div class="process-number">2</div>
+                        <div class="process-content">
+                            <i class="fas fa-chart-line process-icon"></i>
+                            <h3>Сбор информации о компании</h3>
+                            <p>Анализ текущих переписок с клиентами, воронки продаж, ключевых действий менеджеров, сбор требований и технической информации.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Этап 3 -->
+                    <div class="process-item">
+                        <div class="process-number">3</div>
+                        <div class="process-content">
+                            <i class="fas fa-cogs process-icon"></i>
+                            <h3>Техническая настройка бота</h3>
+                            <p>Задаем параметры поведения, наделяем его ролью и даем инструкцию коммуникации с клиентами. Создаем уникальную личность бота.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Этап 4 -->
+                    <div class="process-item">
+                        <div class="process-number">4</div>
+                        <div class="process-content">
+                            <i class="fas fa-graduation-cap process-icon"></i>
+                            <h3>Обучение бота на данных компании</h3>
+                            <p>ИИ изучает специфику вашего бизнеса, продукцию, услуги и стандарты общения. Формируется база знаний компании.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Этап 5 -->
+                    <div class="process-item">
+                        <div class="process-number">5</div>
+                        <div class="process-content">
+                            <i class="fas fa-vial process-icon"></i>
+                            <h3>Тестирование бота специалистами</h3>
+                            <p>Наши эксперты проверяют работу ИИ и предоставляют результат клиенту. Проводим стресс-тестирование в различных сценариях.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Этап 6 -->
+                    <div class="process-item">
+                        <div class="process-number">6</div>
+                        <div class="process-content">
+                            <i class="fas fa-plug process-icon"></i>
+                            <h3>Внедрение в соцсети и мессенджеры</h3>
+                            <p>Интеграция ИИ в каналы коммуникации с клиентами: ВК, Instagram, WhatsApp, Telegram и другие. Настраиваем все необходимые подключения.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Этап 7 -->
+                    <div class="process-item">
+                        <div class="process-number">7</div>
+                        <div class="process-content">
+                            <i class="fas fa-chart-bar process-icon"></i>
+                            <h3>Анализ коммуникаций ИИ с клиентами</h3>
+                            <p>Мониторинг реальных диалогов и оценка эффективности нейро-продавца. Предоставляем детальную аналитику и отчеты.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Этап 8 -->
+                    <div class="process-item">
+                        <div class="process-number">8</div>
+                        <div class="process-content">
+                            <i class="fas fa-sync-alt process-icon"></i>
+                            <h3>Дообучение и улучшение коммуникации</h3>
+                            <p>Постоянное совершенствование бота на основе обратной связи и аналитики. Адаптация под изменения в бизнесе и рынке.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries Section -->
+    <section id="industries" style="background-color: rgba(26, 31, 46, 0.5);">
+        <div class="container">
+            <h2 class="section-title">Сферы применения нейро-продавцов</h2>
+            <p class="section-subtitle">ИИ от ElderMind эффективно работает в десятках отраслей</p>
+            
+            <div class="industries-grid">
+                <div class="industry-item">Медицинские центры и клиники</div>
+                <div class="industry-item">Стоматологии</div>
+                <div class="industry-item">Ветеринарные клиники</div>
+                <div class="industry-item">Косметологии и салоны красоты</div>
+                <div class="industry-item">Фитнес-центры и студии йоги</div>
+                <div class="industry-item">Строительные и ремонтные компании</div>
+                <div class="industry-item">Автосервисы и автомойки</div>
+                <div class="industry-item">Отели и гостиницы</div>
+                <div class="industry-item">Рестораны и кафе</div>
+                <div class="industry-item">Мебельные компании</div>
+                <div class="industry-item">Парикмахерские и барбершопы</div>
+                <div class="industry-item">Интернет-магазины</div>
+                <div class="industry-item">Онлайн-школы и языковые школы</div>
+                <div class="industry-item">Частные психологи</div>
+                <div class="industry-item">IT компании</div>
+                <div class="industry-item">Рекламные агентства</div>
+                <div class="industry-item">Event агентства</div>
+                <div class="industry-item">Агентства недвижимости</div>
+                <div class="industry-item">Юридические компании</div>
+                <div class="industry-item">Ателье и швейные</div>
+                <div class="industry-item">Автошколы</div>
+                <div class="industry-item">Транспортные компании</div>
+                <div class="industry-item">Клининговые услуги</div>
+                <div class="industry-item">Оконные компании</div>
+                <div class="industry-item">Консалтинговые компании</div>
+                <div class="industry-item">Детейлинг и тюнинг центры</div>
+                <div class="industry-item">Установка дверей</div>
+                <div class="industry-item">Детские развивающие центры</div>
+                <div class="industry-item">Школы танцев и студии растяжки</div>
+                <div class="industry-item">Банки</div>
+                <div class="industry-item">Интернет провайдеры</div>
+                <div class="industry-item">Массажные салоны</div>
+                <div class="industry-item">Сервисные центры</div>
+                <div class="industry-item">Блогеры</div>
+                <div class="industry-item">Селлеры на маркетплейсах</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Как это работает технически</h2>
+            <p class="section-subtitle">Инновационный подход к созданию нейро-продавцов</p>
+            
+            <div class="how-it-works">
+                <p>У нас есть инновационный сервис, который связывает ChatGPT-4 и каналы продаж клиента. Индивидуально для каждого клиента мы создаем отдельных ботов, которых мы обучаем (загружаем в него базу знаний), присваиваем ему роль, даем инструкцию поведения и ставим задачу.</p>
+                
+                <h3 style="margin-top: 30px; color: var(--accent-neon);">Дополнительные возможности наших ИИ ботов:</h3>
+                <ul style="margin-top: 20px; padding-left: 20px;">
+                    <li style="margin-bottom: 10px;">Клиент видит каждую переписку ИИ с человеком</li>
+                    <li style="margin-bottom: 10px;">Клиент видит статистику коммуникаций бота с людьми</li>
+                    <li style="margin-bottom: 10px;">Клиент может делать бесплатные рассылки тем, кто коммуницировал с ботом</li>
+                    <li style="margin-bottom: 10px;">Бот анализирует фотографии и отвечает в зависимости от контекста</li>
+                    <li style="margin-bottom: 10px;">Клиент может влиять на ответы бота в реальном времени</li>
+                </ul>
+                
+                <h3 style="margin-top: 30px; color: var(--accent-neon);">Интеграция с платформами:</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 20px;">
+                    <div style="background-color: rgba(0, 217, 255, 0.1); padding: 10px 15px; border-radius: 8px; border: 1px solid rgba(0, 217, 255, 0.3);">ВКонтакте</div>
+                    <div style="background-color: rgba(0, 217, 255, 0.1); padding: 10px 15px; border-radius: 8px; border: 1px solid rgba(0, 217, 255, 0.3);">Instagram</div>
+                    <div style="background-color: rgba(0, 217, 255, 0.1); padding: 10px 15px; border-radius: 8px; border: 1px solid rgba(0, 217, 255, 0.3);">WhatsApp</div>
+                    <div style="background-color: rgba(0, 217, 255, 0.1); padding: 10px 15px; border-radius: 8px; border: 1px solid rgba(0, 217, 255, 0.3);">Telegram</div>
+                    <div style="background-color: rgba(0, 217, 255, 0.1); padding: 10px 15px; border-radius: 8px; border: 1px solid rgba(0, 217, 255, 0.3);">Facebook</div>
+                    <div style="background-color: rgba(0, 217, 255, 0.1); padding: 10px 15px; border-radius: 8px; border: 1px solid rgba(0, 217, 255, 0.3);">Avito</div>
+                    <div style="background-color: rgba(0, 217, 255, 0.1); padding: 10px 15px; border-radius: 8px; border: 1px solid rgba(0, 217, 255, 0.3);">Amo CRM</div>
+                    <div style="background-color: rgba(0, 217, 255, 0.1); padding: 10px 15px; border-radius: 8px; border: 1px solid rgba(0, 217, 255, 0.3);">Битрикс24</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo">
+        <div class="container">
+            <h2 class="section-title">Пример диалога ИИ с соискателем</h2>
+            <p class="section-subtitle">Демонстрация работы нейро-продавца на реальном примере</p>
+            
+            <div class="demo-container">
+                <h3 class="demo-title">Диалог ИИ HR-менеджера с соискателем</h3>
+                
+                <div class="demo-dialog">
+                    <div class="dialog-line"><span class="dialog-ai">ИИ:</span> Здравствуйте! Меня зовут Аркадий, я HR-специалист компании. Благодарю за отклик на вакансию менеджера по продажам. Для начала, расскажите, пожалуйста, о вашем опыте работы в продажах.</div>
+                    
+                    <div class="dialog-line"><span class="dialog-human">Соискатель:</span> Здравствуйте. Я работал 2 года в телекоммуникационной компании, продавал корпоративным клиентам.</div>
+                    
+                    <div class="dialog-line"><span class="dialog-ai">ИИ:</span> Отлично! Это ценный опыт. Какие методики продаж вы использовали в работе? И какой был ваш средний ежемесячный доход на предыдущем месте?</div>
+                    
+                    <div class="dialog-line"><span class="dialog-human">Соискатель:</span> Использовал SPIN-продажи, работал с возражениями. Доход был около 80-90 тысяч.</div>
+                    
+                    <div class="dialog-line"><span class="dialog-ai">ИИ:</span> Отличные результаты! В нашей компании менеджеры по продажам в среднем зарабатывают 120-150 тысяч при выполнении плана. Расскажите, как вы обычно строите первый контакт с потенциальным клиентом?</div>
+                    
+                    <div class="dialog-line"><span class="dialog-human">Соискатель:</span> Ну, обычно начинаю с представления компании и предложения.</div>
+                    
+                    <div class="dialog-line"><span class="dialog-ai">ИИ:</span> Понятно. В нашей компании мы используем более персонализированный подход: сначала изучаем бизнес клиента, затем предлагаем решение под его конкретные задачи. Готовы ли вы освоить такую методику? У нас есть обучение для новых сотрудников.</div>
+                    
+                    <div class="dialog-line"><span class="dialog-human">Соискатель:</span> Да, конечно, готов учиться новому.</div>
+                    
+                    <div class="dialog-line"><span class="dialog-ai">ИИ:</span> Отлично! Тогда предлагаю перейти к следующему этапу - собеседованию с руководителем отдела. Могу предложить вам два варианта: завтра в 15:00 или послезавтра в 11:00. Что вам удобнее?</div>
+                    
+                    <div class="dialog-line"><span class="dialog-human">Соискатель:</span> Завтра в 15:00 подойдет.</div>
+                    
+                    <div class="dialog-line"><span class="dialog-ai">ИИ:</span> Прекрасно! Записал вас на завтра в 15:00. Ссылка на онлайн-встречу придет вам за час до начала. Есть ли у вас вопросы ко мне перед собеседованием?</div>
+                    
+                    <div class="dialog-line"><span class="dialog-human">Соискатель:</span> Нет, пока вопросов нет.</div>
+                    
+                    <div class="dialog-line"><span class="dialog-ai">ИИ:</span> Тогда до связи завтра! Желаю успеха на собеседовании. Если возникнут вопросы - пишите. До свидания!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-section">
+                <h2 class="section-title">Начните использовать нейро-продавцов уже сегодня</h2>
+                <p class="section-subtitle">Свяжитесь со мной в Telegram для обсуждения деталей и получения индивидуального предложения</p>
+                
+                <a href="https://t.me/espref" target="_blank" class="contact-telegram">
+                    <i class="fab fa-telegram telegram-logo"></i>
+                    <span>Написать в Telegram: @espref</span>
+                </a>
+                
+                <p style="margin-top: 30px; color: var(--text-gray);">Или перейдите по ссылке: <strong>https://t.me/espref</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-brain-circuit"></i>
+                    </div>
+                    <div class="logo-text">ElderMind</div>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <p>Разум Старейшины - нейро-продавцы нового поколения</p>
+                    <p style="color: var(--text-gray); margin-top: 10px;">Философия мысли, технология результата</p>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2026 ElderMind. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Neural Network Animation
+        function createNeuralNetwork() {
+            const neuralNetwork = document.getElementById('neuralNetwork');
+            const nodes = [];
+            const connections = [];
+            
+            // Create nodes
+            for (let i = 0; i < 15; i++) {
+                const node = document.createElement('div');
+                node.className = 'neural-node';
+                
+                // Random position within the container
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                
+                node.style.left = `${x}%`;
+                node.style.top = `${y}%`;
+                
+                // Random size and opacity
+                const size = 4 + Math.random() * 6;
+                node.style.width = `${size}px`;
+                node.style.height = `${size}px`;
+                node.style.opacity = 0.5 + Math.random() * 0.5;
+                
+                neuralNetwork.appendChild(node);
+                nodes.push({element: node, x, y});
+                
+                // Add pulsing animation
+                node.style.animation = `pulse ${2 + Math.random() * 3}s infinite alternate`;
+            }
+            
+            // Create connections between nodes
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    // Only connect if nodes are relatively close
+                    const dx = nodes[i].x - nodes[j].x;
+                    const dy = nodes[i].y - nodes[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 40) { // Connection threshold
+                        const connection = document.createElement('div');
+                        connection.className = 'neural-connection';
+                        
+                        const x1 = nodes[i].x;
+                        const y1 = nodes[i].y;
+                        const x2 = nodes[j].x;
+                        const y2 = nodes[j].y;
+                        
+                        const length = Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);
+                        const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+                        
+                        connection.style.width = `${length}%`;
+                        connection.style.left = `${x1}%`;
+                        connection.style.top = `${y1}%`;
+                        connection.style.transform = `rotate(${angle}deg)`;
+                        connection.style.opacity = 0.2 + Math.random() * 0.3;
+                        
+                        neuralNetwork.appendChild(connection);
+                        connections.push(connection);
+                    }
+                }
+            }
+            
+            // Animate nodes and connections
+            function animateNeuralNetwork() {
+                nodes.forEach(node => {
+                    // Slight random movement
+                    const dx = (Math.random() - 0.5) * 0.5;
+                    const dy = (Math.random() - 0.5) * 0.5;
+                    
+                    const currentX = parseFloat(node.element.style.left);
+                    const currentY = parseFloat(node.element.style.top);
+                    
+                    let newX = currentX + dx;
+                    let newY = currentY + dy;
+                    
+                    // Keep within bounds
+                    newX = Math.max(0, Math.min(100, newX));
+                    newY = Math.max(0, Math.min(100, newY));
+                    
+                    node.element.style.left = `${newX}%`;
+                    node.element.style.top = `${newY}%`;
+                    node.x = newX;
+                    node.y = newY;
+                });
+                
+                // Update connections
+                let connectionIndex = 0;
+                for (let i = 0; i < nodes.length; i++) {
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const dx = nodes[i].x - nodes[j].x;
+                        const dy = nodes[i].y - nodes[j].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < 40 && connectionIndex < connections.length) {
+                            const x1 = nodes[i].x;
+                            const y1 = nodes[i].y;
+                            const x2 = nodes[j].x;
+                            const y2 = nodes[j].y;
+                            
+                            const length = Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);
+                            const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+                            
+                            connections[connectionIndex].style.width = `${length}%`;
+                            connections[connectionIndex].style.left = `${x1}%`;
+                            connections[connectionIndex].style.top = `${y1}%`;
+                            connections[connectionIndex].style.transform = `rotate(${angle}deg)`;
+                            connections[connectionIndex].style.opacity = 0.2 + (1 - distance/40) * 0.3;
+                            connections[connectionIndex].style.display = 'block';
+                            
+                            connectionIndex++;
+                        } else if (connectionIndex < connections.length) {
+                            connections[connectionIndex].style.display = 'none';
+                            connectionIndex++;
+                        }
+                    }
+                }
+                
+                requestAnimationFrame(animateNeuralNetwork);
+            }
+            
+            animateNeuralNetwork();
+        }
+        
+        // Initialize neural network when page loads
+        document.addEventListener('DOMContentLoaded', createNeuralNetwork);
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
